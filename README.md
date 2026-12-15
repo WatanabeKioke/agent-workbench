@@ -11,7 +11,7 @@ Personal task agent. You describe a task in plain language; Claude writes a shor
   - Any unknown tool is treated as risky.
 - **Approval gate:** risky calls set the task to `awaiting_approval`; Approve runs them, Decline returns a "user declined" result so Claude continues another way.
 - **Model:** `claude-opus-5-5` (override with `CLAUDE_MODEL`), adaptive thinking with summaries, effort `high`, server-side refusal fallback on.
-- **Auth:** single password (`APP_PASSWORD`), httpOnly cookie, enforced in `proxy.ts`.
+- **Auth:** single password (`APP_PASSWORD`), httpOnly cookie, enforced in `proxy.ts`. Or set `AUTH_MODE=vercel` to skip the password and rely on Vercel Authentication (Deployment Protection); only do that while protection covers every URL, including any custom domain.
 
 ## Setup
 1. Create a Supabase project and run `supabase/migrations/0001_init.sql` in the SQL editor.
