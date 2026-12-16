@@ -40,3 +40,20 @@ details summary { cursor: pointer; font-size: 12px; color: var(--muted); }
 .login { max-width: 320px; margin: 20vh auto; display: flex; flex-direction: column; gap: 10px; }
 ul.results { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
 a { color: var(--accent); }
+
+/* Phone layout: one column, task list as a toggleable panel. */
+.mobile-only { display: none; }
+@media (max-width: 720px) {
+  .mobile-only { display: inline-block; }
+  .shell { display: block; height: 100dvh; }
+  .side { display: none; position: fixed; left: 0; right: 0; top: calc(56px + env(safe-area-inset-top)); z-index: 10;
+    max-height: 70dvh; background: var(--bg); border-right: none; border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .side.open { display: block; }
+  .main { height: 100dvh; }
+  .topbar { display: flex; gap: 8px; align-items: center; padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top));
+    border-bottom: 1px solid var(--line); }
+  .feed { padding: 14px; }
+  .composer { padding: 10px 14px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 721px) { .topbar { display: none; } }

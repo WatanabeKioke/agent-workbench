@@ -28,6 +28,7 @@ export default function Home() {
   const [task, setTask] = useState<Task | null>(null);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
+  const [listOpen, setListOpen] = useState(false);
   const looping = useRef<string | null>(null);
 
   const refreshList = useCallback(() => api<TaskSummary[]>("/api/tasks").then(setTasks).catch((e) => setError(e.message)), []);
@@ -54,6 +55,7 @@ export default function Home() {
 
   async function open(id: string) {
     looping.current = null;
+    setListOpen(false);
     setError("");
     setTask(await api<Task>(`/api/tasks/${id}`));
   }
@@ -83,7 +85,7 @@ export default function Home() {
   const busy = task?.status === "running" || task?.status === "busy";
   return (
     <div className="shell">
-      <aside className="side">
+      <aside className={`side ${listOpen ? "open" : ""}`}>
         <h1>Agent Workbench</h1>
         <button className="primary" onClick={() => { looping.current = null; setTask(null); }}>New task</button>
         <div style={{ marginTop: 12 }}>
@@ -96,6 +98,11 @@ export default function Home() {
         </div>
       </aside>
       <main className="main">
+        <div className="topbar">
+          <button onClick={() => setListOpen((o) => !o)}>{listOpen ? "Close" : "Tasks"}</button>
+          <button className="primary" onClick={() => { looping.current = null; setTask(null); setListOpen(false); }}>New</button>
+          <span className="status" style={{ marginLeft: "auto" }}>{task ? (STATUS_LABEL[task.status] ?? task.status) : ""}</span>
+        </div>
         <div className="feed">
           {!task && <div className="card"><div className="text">Describe a task. The agent plans it, runs tools step by step, and asks before overwriting or deleting anything.</div></div>}
           {task && <Feed task={task} />}
